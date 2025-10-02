@@ -10,7 +10,7 @@ interface NavList {
   selector: 'app-header',
   imports: [RouterLink],
   template: `
-    <header class="fixed top-0 right-0 left-0 shadow-md bg-white">
+    <header class="fixed top-0 right-0 left-0 shadow-md bg-white z-50">
       <div class="max-w-1400 mx-auto pt-2.5 px-5">
         <div class="flex flex-col gap-2.5">
           <div class="flex justify-end">
