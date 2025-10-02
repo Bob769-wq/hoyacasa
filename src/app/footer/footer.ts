@@ -4,12 +4,13 @@ import { Component } from '@angular/core';
   selector: 'app-footer',
   imports: [],
   template: `
-    <p>
-      footer works!
-    </p>
+    <div class="bg-crumb-bg">
+      <div class="text-center flex flex-col py-8">
+        <p>黃阿瑪的後宮生活 瑪瑪商行© 2019 FUMEANCATS .All Rights Reserved.</p>
+        <p>瑪瑪商行 Tax ID：82311170</p>
+      </div>
+    </div>
   `,
-  styles: ``
+  styles: ``,
 })
-export class Footer {
-
-}
+export class Footer {}

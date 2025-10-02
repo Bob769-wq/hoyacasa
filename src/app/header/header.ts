@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { MatMenu, MatMenuItem, MatMenuTrigger } from '@angular/material/menu';
+import { NonNullableFormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 interface NavList {
   id: number;
   title: string;
@@ -8,20 +10,43 @@ interface NavList {
 }
 @Component({
   selector: 'app-header',
-  imports: [RouterLink],
+  imports: [RouterLink, MatMenuTrigger, MatMenu, MatMenuItem, ReactiveFormsModule],
   template: `
     <header class="fixed top-0 right-0 left-0 shadow-md bg-white z-50">
       <div class="max-w-1400 mx-auto pt-2.5 px-5">
         <div class="flex flex-col gap-2.5">
           <div class="flex justify-end">
             <ul class="flex gap-6 items-center text-icon-list">
-              <li class="flex gap-1 items-center hover:text-icon-hover cursor-pointer">
-                <i class="fa-solid fa-globe fa-lg" style="color: currentColor;"></i>
-                <span>繁體中文</span>
-                <i class="fa-solid fa-chevron-down fa-xs" style="color:currentColor;"></i>
+              <li class="hover:text-icon-hover cursor-pointer">
+                <button class="flex gap-1 items-center" [matMenuTriggerFor]="menu">
+                  <i class="fa-solid fa-globe fa-lg" style="color: currentColor;"></i>
+                  <span>繁體中文</span>
+                  <i class="fa-solid fa-chevron-down fa-xs" style="color:currentColor;"></i>
+                </button>
+                <mat-menu #menu="matMenu">
+                  <button mat-menu-item>English</button>
+                  <button mat-menu-item>繁體中文</button>
+                </mat-menu>
               </li>
               <li class="hover:text-icon-hover cursor-pointer">
-                <i class="fa-solid fa-magnifying-glass fa-lg" style="color: currentColor;"></i>
+                <form
+                  (submit)="submit()"
+                  [formGroup]="form"
+                  class="flex items-center"
+                  (mouseenter)="isFormOpen.set(true)"
+                  (mouseleave)="isFormOpen.set(false)"
+                >
+                  <input
+                    class="border-b focus:outline-none transition-all duration-700 ease-in-out "
+                    [class]="isFormOpen() ? 'max-w-xs opacity-100' : 'max-w-0 opacity-0'"
+                    type="text"
+                    placeholder="找商品"
+                    formControlName="searchControl"
+                  />
+                  <button>
+                    <i class="fa-solid fa-magnifying-glass fa-lg" style="color: currentColor;"></i>
+                  </button>
+                </form>
               </li>
               <li class="hover:text-icon-hover cursor-pointer">
                 <i class="fa-solid fa-comment fa-lg" style="color: currentColor;"></i>
@@ -68,6 +93,29 @@ interface NavList {
   styles: ``,
 })
 export class Header {
+  isScrolled = signal(false);
+  @HostListener('window:scroll')
+  onScroll() {
+    this.isScrolled.set(window.scrollY > 50);
+  }
+
+  fb = inject(NonNullableFormBuilder);
+  form = this.fb.group({
+    searchControl: this.fb.control('', {
+      validators: [Validators.required],
+    }),
+  });
+  submit() {
+    if (this.form.invalid) {
+      console.error('錯誤');
+      return;
+    }
+    const data = this.form.getRawValue();
+    data.searchControl = data.searchControl.trim();
+    console.log(data);
+  }
+  isFormOpen = signal(false);
+
   navItem: NavList[] = [
     {
       id: 1,
