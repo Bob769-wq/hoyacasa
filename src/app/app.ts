@@ -33,7 +33,17 @@ import { Contact } from './contact/contact';
     </div>
     <app-footer />
 
-    <div [class]="fixedButtonShow() ? 'fixed top-40 right-20' : 'hidden'">
+    <div class="md:hidden" [class]="fixedButtonShow() ? 'fixed bottom-0 right-0 left-0' : 'hidden'">
+      <button
+        class="text-white w-full py-3 bg-golden hover:bg-white hover:text-golden hover:border hover:border-golden"
+      >
+        <span>加入購物車</span>
+      </button>
+    </div>
+    <div
+      class="media-screen-75rem:block hidden"
+      [class]="fixedButtonShow() ? 'fixed top-40 right-20' : 'hidden'"
+    >
       <button
         class="rounded text-white w-44 py-2 px-4 bg-golden flex gap-2 justify-center items-center hover:bg-white hover:text-golden hover:border hover:border-golden"
       >
@@ -46,7 +56,7 @@ import { Contact } from './contact/contact';
     <div
       [class]="
         isScrolled()
-          ? 'border fixed right-9 bottom-32 flex items-center justify-center w-9 h-9 text-really-light-gray cursor-pointer hover:text-golden hover:border-golden'
+          ? 'border bg-white fixed right-9 bottom-32 flex items-center justify-center w-9 h-9 text-really-light-gray cursor-pointer hover:text-golden hover:border-golden'
           : 'hidden'
       "
       (click)="scrollToTop()"

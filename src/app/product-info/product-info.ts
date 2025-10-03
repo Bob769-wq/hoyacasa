@@ -14,11 +14,11 @@ interface InfoList {
       <div class="grid grid-cols-3">
         @for (item of infoItem; track item.id) {
           @if (item.title === '商品描述') {
-            <a class=" text-lg text-center relative">
+            <a class=" text-lg text-center relative cursor-pointer">
               <span class="inline-block pb-2 border-b-4 border-golden">{{ item.title }}</span>
             </a>
           } @else {
-            <a class="text-lg text-center relative">
+            <a class="text-lg text-center relative cursor-pointer">
               <span class="inline-block pb-2 text-really-light-gray"> {{ item.title }}</span>
             </a>
           }

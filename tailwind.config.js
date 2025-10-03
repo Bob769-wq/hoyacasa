@@ -6,6 +6,7 @@ module.exports = {
       screens: {
         'media-screen-62rem': '992px',
         'media-screen-75rem': '1200px',
+        'media-screen-65.5rem': '1048px',
       },
       colors: {
         'icon-list': '#333333',
@@ -19,7 +20,7 @@ module.exports = {
         'card-tag': '#c0392b',
       },
       spacing: {
-        'header-height': '149px',
+        'header-height': '106px',
       },
       width: {
         1000: '62.5rem',

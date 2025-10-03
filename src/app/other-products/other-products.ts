@@ -18,9 +18,9 @@ interface ProductCard {
       <h2 class="text-2xl">商品描述</h2>
       <div class="h-1 bg-golden w-8 text-center"></div>
     </div>
-    <div class="grid grid-cols-4 gap-x-2.5 gap-y-4 px-5">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-x-2.5 gap-y-4 px-5 pb-5">
       @for (item of card; track item.id) {
-        <a [routerLink]="item.link" class="flex flex-col group pb-4">
+        <a [routerLink]="item.link" class="flex flex-col group pb-4 relative">
           <div class="aspect-square relative">
             <img [src]="item.img" class="w-full h-full" [alt]="item.title" />
             <div
@@ -31,7 +31,7 @@ interface ProductCard {
             </div>
             <div class="absolute inset-x-4 group-hover:flex bottom-2 justify-center hidden">
               <button
-                class="bg-white w-full py-2.5 hover:bg-golden hover:text-white transition-colors duration-300"
+                class="media-screen-62rem:block hidden bg-white w-full py-2.5 hover:bg-golden hover:text-white transition-colors duration-300"
               >
                 加入購物車
               </button>
@@ -52,6 +52,13 @@ interface ProductCard {
                 <span class="font-bold text-black text-base">{{ item.price }}</span>
               </div>
             }
+          </div>
+          <div
+            class="absolute bottom-0 bg-crumb-bg text-center border rounded w-full media-screen-62rem:hidden"
+          >
+            <button class="py-1">
+              <i class="fa-solid fa-cart-shopping fa-sm" style="color: #FFD43B;"></i>
+            </button>
           </div>
         </a>
       }

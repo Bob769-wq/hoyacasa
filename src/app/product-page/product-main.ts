@@ -14,9 +14,11 @@ interface Size {
   selector: 'app-product-main',
   imports: [RouterLink],
   template: `
-    <div class="media-screen-62rem:pt-7 max-w-1000 mx-auto">
-      <div class="flex gap-10">
-        <div class="w-3/5 flex gap-5">
+    <div class="media-screen-62rem:pt-7 max-w-1000 mx-auto mt-16 media-screen-62rem:mt-0">
+      <div
+        class="flex flex-col items-center justify-center media-screen-65.5rem:flex-row media-screen-65.5rem:items-start gap-10"
+      >
+        <div class="w-full media-screen-65.5rem:w-3/5 flex gap-5">
           <div class="flex flex-col gap-2.5 shrink-0">
             @for (item of bedPic; track item.id) {
               <div class="aspect-square w-20 h-20">
@@ -26,11 +28,11 @@ interface Size {
           </div>
           <div class="flex-1 ">
             <div class="aspect-square">
-              <img src="/bed1.webp" alt="bed1" class="w-full h-full" />
+              <img src="/product-bed1-main.webp" alt="bed1" class="w-full h-full" />
             </div>
           </div>
         </div>
-        <div class="w-2/5">
+        <div class="media-screen-65.5rem:w-2/5">
           <h1 class="text-3xl pb-5">
             【HOYACASA聯名系列】(單人/雙人/加大/特大) / 吸濕排汗天絲兩用被床包組 / 幸福點點
           </h1>

@@ -10,7 +10,9 @@ interface CrumbList {
   selector: 'app-crumb',
   imports: [RouterLink],
   template: `
-    <div class="bg-crumb-bg mt-header-height">
+    <div
+      class="bg-crumb-bg media-screen-75rem:mt-header-height mt-16 media-screen-62rem:block hidden"
+    >
       <div class="max-w-1400 mx-auto py-2.5 px-5 text-sm flex gap-1 items-center">
         @for (item of crumbItem; track item.id; let last = $last) {
           <a [routerLink]="item.link" class="text-crumb-text hover:text-crumb-hover">{{

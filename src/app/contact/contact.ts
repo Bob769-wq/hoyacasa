@@ -11,7 +11,7 @@ interface ContactInfo {
   template: `
     <div class="border-t">
       <div class="py-7 max-w-1200 px-9 mx-auto">
-        <div class="grid grid-cols-2 gap-20">
+        <div class="grid media-screen-62rem:grid-cols-2 gap-20">
           <div class="py-5">
             <h3 class="text-2xl">相關資訊</h3>
             @for (item of info; track item.id) {
