@@ -15,14 +15,18 @@ interface ContactInfo {
           <div class="py-5">
             <h3 class="text-2xl">相關資訊</h3>
             @for (item of info; track item.id) {
-              <a [routerLink]="item.link" class="block text-base">{{ item.title }}</a>
+              <a [routerLink]="item.link" class="block text-base hover:text-icon-hover">{{
+                item.title
+              }}</a>
             }
           </div>
           <div class="py-5">
             <h3 class="text-2xl">聯繫我們</h3>
             @for (item of contactUs; track item.id) {
               @if (item.link) {
-                <a [routerLink]="item.link" class="block text-base">{{ item.title }}</a>
+                <a [routerLink]="item.link" class="block text-base hover:text-icon-hover">{{
+                  item.title
+                }}</a>
               } @else {
                 <a class="block text-base">{{ item.title }}</a>
               }

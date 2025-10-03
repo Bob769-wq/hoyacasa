@@ -13,9 +13,9 @@ interface NavList {
   imports: [RouterLink, MatMenuTrigger, MatMenu, MatMenuItem, ReactiveFormsModule],
   template: `
     <header class="fixed top-0 right-0 left-0 shadow-md bg-white z-50">
-      <div class="max-w-1400 mx-auto pt-2.5 px-5">
+      <div class="max-w-1400 mx-auto media-screen-75rem:pt-2.5 px-5">
         <div class="flex flex-col gap-2.5">
-          <div class="flex justify-end">
+          <div class="media-screen-75rem:flex justify-end hidden">
             <ul class="flex gap-6 items-center text-icon-list">
               <li class="hover:text-icon-hover cursor-pointer">
                 <button class="flex gap-1 items-center" [matMenuTriggerFor]="menu">
@@ -61,21 +61,69 @@ interface NavList {
               </li>
             </ul>
           </div>
-          <div class="flex gap-5">
-            <div class="aspect-square">
-              <a routerLink="/">
-                <img src="/header-logo.webp" alt="header-logo" class="max-h-16 max-w-72" />
+          <div class="flex media-screen-75rem:justify-start justify-between gap-5">
+            <div class="media-screen-75rem:aspect-square ">
+              <a routerLink="/" class="media-screen-62rem: ">
+                <img
+                  src="/header-logo.webp"
+                  alt="header-logo"
+                  class="max-h-16 max-w-72 media-screen-75rem:block hidden"
+                />
+                <img
+                  src="/rwd-logo.webp"
+                  alt="header-logo"
+                  class="max-w-36 max-h-11 media-screen-75rem:hidden"
+                />
               </a>
             </div>
-            <div class="w-1000">
+            <ul class="flex gap-6 items-center text-icon-list media-screen-75rem:hidden">
+              <li class="hover:text-icon-hover cursor-pointer">
+                <button>
+                  <i class="fa-solid fa-magnifying-glass fa-lg" style="color: currentColor;"></i>
+                </button>
+              </li>
+              <li class="hover:text-icon-hover">
+                <a routerLink="/user"
+                  ><i class="fa-solid fa-user fa-lg" style="color:currentColor;"></i
+                ></a>
+              </li>
+              <li class="hover:text-icon-hover cursor-pointer">
+                <i class="fa-solid fa-bag-shopping fa-lg" style="color:currentColor;"></i>
+              </li>
+              <li>
+                <i class="fa-solid fa-bars fa-lg" style="color: currentColor;"></i>
+              </li>
+            </ul>
+            <div class="media-screen-75rem:block w-1000 hidden">
               <ul class="p-2.5 flex gap-x-5 flex-wrap text-base text-icon-list">
                 @for (item of navItem; track item.id) {
                   @if (item.children) {
-                    <li class="hover:text-nav-hover">
+                    <li class="hover:text-nav-hover group relative">
                       <a [routerLink]="item.link" class="flex items-center gap-1 mb-5">
                         <span>{{ item.title }}</span>
                         <i class="fa-solid fa-chevron-down fa-xs" style="color: currentColor;"></i>
                       </a>
+                      <div
+                        class="absolute top-full bg-white z-[100] invisible group-hover:visible w-max"
+                      >
+                        @if (item.children.length > 7) {
+                          <ul class="w-400 max-h-80 flex flex-col flex-wrap">
+                            @for (child of item.children; track child.id) {
+                              <li class="text-icon-list hover:text-golden py-3 px-4 cursor-pointer">
+                                <a [routerLink]="child.link">{{ child.title }}</a>
+                              </li>
+                            }
+                          </ul>
+                        } @else {
+                          <ul class="w-200 flex flex-col">
+                            @for (child of item.children; track child.id) {
+                              <li class="text-icon-list hover:text-golden py-3 px-4 cursor-pointer">
+                                <a [routerLink]="child.link">{{ child.title }}</a>
+                              </li>
+                            }
+                          </ul>
+                        }
+                      </div>
                     </li>
                   } @else {
                     <li class="hover:text-nav-hover">
@@ -389,11 +437,6 @@ export class Header {
           link: '/sub',
         },
       ],
-    },
-    {
-      id: 10,
-      title: '2026 年瑪瑪曆組',
-      link: '/',
     },
   ];
 }

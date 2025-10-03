@@ -5,6 +5,7 @@ module.exports = {
     extend: {
       screens: {
         'media-screen-62rem': '992px',
+        'media-screen-75rem': '1200px',
       },
       colors: {
         'icon-list': '#333333',
@@ -22,6 +23,8 @@ module.exports = {
       },
       width: {
         1000: '62.5rem',
+        400: '25rem',
+        200: '12.5rem',
       },
       maxWidth: {
         1200: '75rem',

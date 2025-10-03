@@ -12,7 +12,6 @@ import { Contact } from './contact/contact';
 @Component({
   selector: 'app-root',
   imports: [
-    RouterOutlet,
     Header,
     Crumb,
     ProductMain,
